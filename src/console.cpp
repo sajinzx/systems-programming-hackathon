@@ -1,37 +1,31 @@
-#include "inputbuffer.cpp"
+#include "console.hpp"
+#include "inputbuffer.hpp"
 #include <iostream>
-#include <string>
-using namespace std;
 
-class console {
-private:
-  string input;
-
-public:
-  void call_console() {
-    inputbuffer ib = inputbuffer();
-    while (1) {
-      cout << "ironhold> ";
-      cin >> input;
-      if (input == ".quit") {
-        cout << "```\n";
-        break;
-      } else if (input == ".help") {
-        cout << " .quit         Shut down the world engine\n";
-        cout << " .help         Show this message\n";
-        cout << " .version      Show engine version\n";
-        cout << " .status       Show world status\n";
-        cout << " .history      Show history\n";
-      } else if (input == ".version") {
-        cout << "Chronicle v0.1 - Ironhold World Engine\n";
-      } else if (input == ".status") {
-        cout << "feature yet to devolop\n";
-      } else if (input == ".history") {
-        ib.print_history();
-      } else {
-        cout << "yet to devolop\n";
-      }
-      ib.setbuffer(input);
+void console::call_console() {
+    inputbuffer ib; // Simplified object creation
+    while (true) {
+        std::cout << "ironhold> ";
+        std::cin >> input;
+        
+        if (input == ".quit") {
+            std::cout << "```\n";
+            break;
+        } else if (input == ".help") {
+            std::cout << " .quit         Shut down the world engine\n";
+            std::cout << " .help         Show this message\n";
+            std::cout << " .version      Show engine version\n";
+            std::cout << " .status       Show world status\n";
+            std::cout << " .history      Show history\n";
+        } else if (input == ".version") {
+            std::cout << "Chronicle v0.1 - Ironhold World Engine\n";
+        } else if (input == ".status") {
+            std::cout << "feature yet to devolop\n";
+        } else if (input == ".history") {
+            ib.print_history();
+        } else {
+            std::cout << "yet to devolop\n";
+        }
+        ib.setbuffer(input);
     }
-  }
-};
+}

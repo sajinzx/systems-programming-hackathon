@@ -1,22 +1,12 @@
+#include "inputbuffer.hpp"
 #include <iostream>
-#include <vector>
 
-using namespace std;
+void inputbuffer::setbuffer(std::string x) {
+    buffer.push_back(x);
+}
 
-class inputbuffer{
-    private:
-        vector<string> buffer;
-    public:
-        void setbuffer(string x)
-        {   
-            buffer.push_back(x);
-        }
-        void print_history()
-        {
-            for(int i=0;i<buffer.size();i++)
-            {
-                cout<<buffer[i]<<"\n";
-            }
-        }
-
-};
+void inputbuffer::print_history() {
+    for (size_t i = 0; i < buffer.size(); i++) {
+        std::cout << buffer[i] << "\n";
+    }
+}
