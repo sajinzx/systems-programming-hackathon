@@ -1,4 +1,4 @@
-#include "console.cpp"
+#include "console.hpp"
 
 int main()
 {

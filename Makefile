@@ -1,8 +1,8 @@
 CC = g++
-CFLAG = -std=c++20
+CFLAG = -std=c++20 -I include
 
 chronicle: console.o inputbuffer.o
-	$(CC) $(CFLAG) ./src/main.cpp -o chronicle
+	$(CC) $(CFLAG) console.o inputbuffer.o ./src/main.cpp -o chronicle
 console.o: inputbuffer.o
 	$(CC) -c $(CFLAG) ./src/console.cpp
 inputbuffer.o:
