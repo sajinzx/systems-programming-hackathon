@@ -2,6 +2,7 @@
 #define CONSOLE_HPP
 
 #include <string>
+#include <sstream>
 
 class console {
 private:
